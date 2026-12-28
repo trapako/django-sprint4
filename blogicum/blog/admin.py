@@ -4,8 +4,6 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 
 from .models import Category, Comment, Location, Post, User
 
-admin.site.register(Comment)
-
 admin.site.unregister(User)
 
 
@@ -54,6 +52,11 @@ class LocationAdmin(admin.ModelAdmin):
     list_editable = ('is_published', )
     list_filter = ('created_at', )
     empty_value_display = '-пусто-'
+
+
+@admin.register(Comment)
+class CommentAdmin(admin.ModelAdmin):
+    pass
 
 
 admin.site.unregister(Group)
